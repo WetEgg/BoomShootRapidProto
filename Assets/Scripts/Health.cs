@@ -2,15 +2,36 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float maxHealth = 100;
+    private float health = 0;
+
+    private void Awake()
     {
-        
+        health = maxHealth;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void DoDamage(float damage)
     {
-        
+        health -= damage;
+
+        if(health <= 0)
+        {
+            Kill();
+        }
+    }
+
+    public void Heal(float healthHealed)
+    {
+        health += healthHealed;
+
+        if(health > maxHealth)
+        {
+            health = maxHealth;
+        }
+    }
+
+    public void Kill()
+    {
+        Destroy(gameObject);
     }
 }

@@ -139,7 +139,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -381,9 +381,9 @@ GameObject:
   - component: {fileID: 1419612483686993338}
   - component: {fileID: 411881206231779398}
   - component: {fileID: 6767687426962302970}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PlayerDetector
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -506,9 +506,10 @@ GameObject:
   - component: {fileID: 1717959188602087180}
   - component: {fileID: 449615241793940057}
   - component: {fileID: 5362046584186472632}
-  m_Layer: 0
+  - component: {fileID: 6254291630381217159}
+  m_Layer: 6
   m_Name: EnemyMelee
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -565,6 +566,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   target: {fileID: 0}
+  attackReach: 1
+  attackDelay: 1
+  attackDamage: 35
+--- !u!114 &6254291630381217159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6871664502127765418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d480986feb93e9546973e5aae372b1d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1001 &291978731332471217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -573,6 +590,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1717959188602087180}
     m_Modifications:
+    - target: {fileID: 219559453779469370, guid: e50c2253a08a0234796437820a6c8c94, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1238863449421729464, guid: e50c2253a08a0234796437820a6c8c94, type: 3}
       propertyPath: m_Layer
       value: 6
