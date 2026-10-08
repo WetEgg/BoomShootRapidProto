@@ -9,7 +9,6 @@ public class DoorScript : MonoBehaviour
     private bool DoorOpen = false;
     private Vector3 DoorStartPosition;
     [SerializeField] private Vector3 DoorOpenPosition; //Global position to move the door mesh to when open
-
     [SerializeField] private int DoorSpeed = 15; //Speed that the door opens/closes
 
     enum DoorTypes // your custom enumeration
@@ -21,17 +20,13 @@ public class DoorScript : MonoBehaviour
     [SerializeField] private DoorTypes DoorType;  // this public var should appear as a drop down
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         DoorStartPosition = DoorMesh.transform.position;
-
-        if (DoorType.ToString() == "Triggerable")
-        {
-        }
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (DoorOpen)
         {
