@@ -189,7 +189,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2412775645443096750}
-  - component: {fileID: 1724087676648083653}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -216,28 +215,6 @@ Transform:
   - {fileID: 7205271751173458838}
   m_Father: {fileID: 5430468514158451079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &1724087676648083653
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4856293515268366731}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7835208095427594328
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,6 +315,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5430468514158451079}
   - component: {fileID: 739860758201740687}
+  - component: {fileID: 8918158241556470491}
   m_Layer: 0
   m_Name: PlayerWeapon
   m_TagString: Untagged
@@ -371,7 +349,7 @@ Animator:
   m_GameObject: {fileID: 7891019160395984948}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9fc511cb9bbc11f43944aca6e6f1d622, type: 2}
+  m_Controller: {fileID: 9100000, guid: 0db83a0d2d6cd74499aa24a4659a5e10, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -383,6 +361,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8918158241556470491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7891019160395984948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b25bb03a62e5f4492bd46a36d29faf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
+  playerCamera: {fileID: 0}
+  playerWeaponAnimController: {fileID: 0}
+  playerAttackDamage: 35
 --- !u!1 &8951936646783444620
 GameObject:
   m_ObjectHideFlags: 0

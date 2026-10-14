@@ -2,22 +2,36 @@ using UnityEngine;
 
 public class PlayerWeapon : MonoBehaviour
 {
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Animator playerWeaponAnimController;
+
     [SerializeField] private float playerAttackDamage = 35;
-    [SerializeField] private float playerAttackSpeed = 0.5f;
+    private bool canFire = true;
      
-    void Start()
+    public void Fire()
     {
-        
+        if(!canFire)
+        {
+            return;
+        }
+
+        canFire = false;
+        playerWeaponAnimController.SetTrigger("Fire");
+
+        RaycastHit hit;
+        if(Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit))
+        {
+            Health hitHealth = hit.transform.parent.GetComponent<Health>();
+
+            if(hitHealth != null)
+            {
+                hitHealth.DoDamage(playerAttackDamage);
+            }
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void WeaponRechamber()
     {
-        
-    }
-
-    private void OnAttack()
-    {
-
+        canFire = true;
     }
 }
