@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -29,22 +30,19 @@ public class EnemyRanged : MonoBehaviour
 
         if (enemyBase.target != null)
         {
-            if (Vector3.Distance(transform.position, enemyBase.target.transform.position) > attackReach)
+            RaycastHit hit;
+            Physics.Raycast(enemyHeadDir.transform.position, Vector3.Normalize(enemyBase.target.transform.position - transform.position), out hit, Mathf.Infinity);
+
+            if (Vector3.Distance(transform.position, enemyBase.target.transform.position) > attackReach || !hit.collider.CompareTag("Player"))
             {
                 agent.isStopped = false;
                 agent.destination = enemyBase.target.transform.position;
             }
-            else
+            else if (hit.collider.CompareTag("Player"))
             {
                 agent.isStopped = true;
 
-                LayerMask layerMask = LayerMask.GetMask("Player");
-                Debug.DrawRay(enemyHeadDir.transform.position, transform.forward, Color.green);
-
-                if (Physics.Raycast(enemyHeadDir.transform.position, Vector3.Normalize(enemyBase.target.transform.position - transform.position), Mathf.Infinity, layerMask))
-                {
-                    Attack();
-                }
+                Attack();
             }
         }
     }
