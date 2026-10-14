@@ -1,12 +1,18 @@
 using UnityEngine;
 
-public class PlayerWeapon : MonoBehaviour
+public class WeaponBase : MonoBehaviour
 {
-    [SerializeField] private Camera playerCamera;
+    [SerializeField] public Camera playerCamera;
+
     [SerializeField] private Animator playerWeaponAnimController;
 
     [SerializeField] private float playerAttackDamage = 35;
     private bool canFire = true;
+
+    private void Awake()
+    {
+        playerCamera = GetComponent<Camera>();
+    }
      
     public void Fire()
     {
