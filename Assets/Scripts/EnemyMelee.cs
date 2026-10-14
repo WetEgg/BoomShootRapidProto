@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 public class EnemyMelee : MonoBehaviour
 {
-    public GameObject target;
+    public EnemyBase enemyBase;
     public float attackReach = 1;
     public float attackDelay = 1;
     public float attackDamage = 10;
@@ -14,6 +14,7 @@ public class EnemyMelee : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        enemyBase = GetComponent<EnemyBase>();
     }
 
     private void Update()
@@ -23,12 +24,12 @@ public class EnemyMelee : MonoBehaviour
             attackCooldown -= Time.deltaTime;
         }
 
-        if (target != null)
+        if (enemyBase.target != null)
         {
-            if (Vector3.Distance(transform.position, target.transform.position) > attackReach)
+            if (Vector3.Distance(transform.position, enemyBase.target.transform.position) > attackReach)
             {
                 agent.isStopped = false;
-                agent.destination = target.transform.position;
+                agent.destination = enemyBase.target.transform.position;
             }
             else
             {
@@ -44,7 +45,7 @@ public class EnemyMelee : MonoBehaviour
         if(attackCooldown <= 0)
         {
             attackCooldown = attackDelay;
-            target.GetComponent<Health>().DoDamage(attackDamage);
+            enemyBase.target.GetComponent<Health>().DoDamage(attackDamage);
         }
     }
 }

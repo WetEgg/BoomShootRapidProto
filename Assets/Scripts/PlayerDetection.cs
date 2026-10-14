@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class PlayerDetection : MonoBehaviour
 {
-    protected EnemyMelee enemyMelee;
-    protected EnemyRanged enemyRanged;
+    protected EnemyBase enemyBase;
     protected Collider detectedPlayer = null;
     private Vector3 vectorToPlayer;
 
@@ -12,8 +11,7 @@ public class PlayerDetection : MonoBehaviour
 
     private void Awake()
     {
-        enemyMelee = enemyAI.GetComponent<EnemyMelee>();
-        enemyRanged = enemyAI.GetComponent<EnemyRanged>();
+        enemyBase = enemyAI.GetComponent<EnemyBase>();
     }
 
     private void Update()
@@ -25,8 +23,7 @@ public class PlayerDetection : MonoBehaviour
 
             if(Vector3.Dot(transform.forward, vectorToPlayer) <= (1/360) * enemyViewAngle)
             {
-                enemyMelee.target = detectedPlayer.gameObject;
-                enemyRanged.target = detectedPlayer.gameObject;
+                enemyBase.target = detectedPlayer.gameObject;
                 detectedPlayer = null;
             }
         }
@@ -36,12 +33,12 @@ public class PlayerDetection : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
-            if (enemyMelee != null)
+            if (enemyBase != null)
             {
                 detectedPlayer = other;
             }
 
-            if (enemyRanged != null)
+            if (enemyBase != null)
             {
                 detectedPlayer = other;
             }

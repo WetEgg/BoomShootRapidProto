@@ -3925,6 +3925,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6767687426962302970, guid: 6c3a44fae50fbca4d896d8955957e4e6, type: 3}
+      propertyPath: enemyViewAngle
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 6871664502127765418, guid: 6c3a44fae50fbca4d896d8955957e4e6, type: 3}
       propertyPath: m_Name
       value: EnemyRanged
@@ -16095,6 +16099,10 @@ PrefabInstance:
     - target: {fileID: 1717959188602087180, guid: 6140079dc243e7346badee44937a2be9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6767687426962302970, guid: 6140079dc243e7346badee44937a2be9, type: 3}
+      propertyPath: enemyViewAngle
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 6871664502127765418, guid: 6140079dc243e7346badee44937a2be9, type: 3}
       propertyPath: m_Name

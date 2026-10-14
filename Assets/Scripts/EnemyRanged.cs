@@ -3,17 +3,21 @@ using UnityEngine.AI;
 
 public class EnemyRanged : MonoBehaviour
 {
-    public GameObject target;
+    public EnemyBase enemyBase;
     public float attackReach = 10;
     public float attackDelay = 2;
     public float attackDamage = 15;
-    
+
+    [SerializeField] protected GameObject enemyHeadDir;
+
+
     private NavMeshAgent agent;
     private float attackCooldown;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        enemyBase = GetComponent<EnemyBase>();
     }
 
     private void Update()
@@ -23,27 +27,22 @@ public class EnemyRanged : MonoBehaviour
             attackCooldown -= Time.deltaTime;
         }
 
-        if (target != null)
+        if (enemyBase.target != null)
         {
-            print("target is valid");
-            if (Vector3.Distance(transform.position, target.transform.position) > attackReach)
+            if (Vector3.Distance(transform.position, enemyBase.target.transform.position) > attackReach)
             {
-                print("distance: ");
-                print(Vector3.Distance(transform.position, target.transform.position) > attackReach);
-
                 agent.isStopped = false;
-                agent.destination = target.transform.position;
+                agent.destination = enemyBase.target.transform.position;
             }
             else
             {
+                agent.isStopped = true;
+
                 LayerMask layerMask = LayerMask.GetMask("Player");
-                GameObject enemyHeadDir = transform.GetChild(0).GetChild(0).GetChild(0).gameObject;
+                Debug.DrawRay(enemyHeadDir.transform.position, transform.forward, Color.green);
 
-                if(Physics.Raycast(enemyHeadDir.transform.position, enemyHeadDir.transform.forward, Mathf.Infinity, layerMask))
+                if (Physics.Raycast(enemyHeadDir.transform.position, Vector3.Normalize(enemyBase.target.transform.position - transform.position), Mathf.Infinity, layerMask))
                 {
-                    agent.isStopped = true;
-                    agent.destination = transform.position;
-
                     Attack();
                 }
             }
@@ -54,8 +53,9 @@ public class EnemyRanged : MonoBehaviour
     {
         if(attackCooldown <= 0)
         {
+            print("ranged attack success");
             attackCooldown = attackDelay;
-            target.GetComponent<Health>().DoDamage(attackDamage);
+            enemyBase.target.GetComponent<Health>().DoDamage(attackDamage);
         }
     }
 }
