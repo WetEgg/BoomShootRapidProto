@@ -4424,6 +4424,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5923068727259359719, guid: 6c3a44fae50fbca4d896d8955957e4e6, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 6767687426962302970, guid: 6c3a44fae50fbca4d896d8955957e4e6, type: 3}
       propertyPath: enemyViewAngle
       value: 90
