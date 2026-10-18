@@ -10,9 +10,18 @@ public class Health : MonoBehaviour
         health = maxHealth;
     }
 
-    public void DoDamage(float damage)
+    public void DoDamage(float damage, GameObject attacker = null)
     {
         health -= damage;
+
+        EnemyBase enemyBase = GetComponent<EnemyBase>();
+
+        if(enemyBase != null && attacker != null)
+        {
+            enemyBase.target = attacker;
+        }
+
+        HealthUpdated();
 
         if(health <= 0)
         {
@@ -28,10 +37,25 @@ public class Health : MonoBehaviour
         {
             health = maxHealth;
         }
+
+        HealthUpdated();
     }
 
     public void Kill()
     {
         Destroy(gameObject);
+    }
+
+    private void HealthUpdated()
+    {
+        if(this.CompareTag("Player"))
+        {
+            PlayerUI playerUI = GetComponent<PlayerUI>();
+
+            if(playerUI != null )
+            {
+                playerUI.UpdateHealth(health);
+            }
+        }
     }
 }

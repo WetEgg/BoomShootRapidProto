@@ -7,7 +7,10 @@ public class WeaponBase : MonoBehaviour
     [SerializeField] private Animator playerWeaponAnimController;
 
     [SerializeField] private float playerAttackDamage = 35;
-    private bool canFire = true;
+    [SerializeField] public int weaponAmmoCount = 10;
+    [SerializeField] public int weaponAmmoMaxCount = 30;
+
+    private bool weaponCanFire = true;
 
     private void Awake()
     {
@@ -16,12 +19,16 @@ public class WeaponBase : MonoBehaviour
      
     public void Fire()
     {
-        if(!canFire)
+        if(!weaponCanFire || weaponAmmoCount <= 0)
         {
             return;
         }
 
-        canFire = false;
+        weaponAmmoCount -= 1;
+
+        AmmoUIUpdate();
+
+        weaponCanFire = false;
         playerWeaponAnimController.SetTrigger("Fire");
 
         RaycastHit hit;
@@ -31,13 +38,38 @@ public class WeaponBase : MonoBehaviour
 
             if(hitHealth != null)
             {
-                hitHealth.DoDamage(playerAttackDamage);
+                hitHealth.DoDamage(playerAttackDamage, this.gameObject);
             }
         }
     }
 
     private void WeaponRechamber()
     {
-        canFire = true;
+        weaponCanFire = true;
+    }
+
+    private void FirstRaise()
+    {
+        AmmoUIUpdate();
+    }
+
+    public void AmmoAdd(int ammoCount)
+    {
+        weaponAmmoCount += ammoCount;
+        weaponAmmoCount = Mathf.Clamp(weaponAmmoCount, 0, weaponAmmoMaxCount);
+    }
+
+    public void AmmoUIUpdate()
+    {
+        if(transform.parent.CompareTag("Player"))
+        {
+            PlayerUI playerUI = GetComponent<PlayerUI>();
+
+            if(playerUI != null )
+            {
+                print("updaeting player ammo");
+                playerUI.UpdateAmmo(weaponAmmoCount);
+            }
+        }
     }
 }

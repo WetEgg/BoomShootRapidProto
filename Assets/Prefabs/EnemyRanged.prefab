@@ -156,7 +156,7 @@ GameObject:
   - component: {fileID: 1419612483686993338}
   - component: {fileID: 411881206231779398}
   - component: {fileID: 6767687426962302970}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: PlayerDetector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
