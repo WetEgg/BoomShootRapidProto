@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class WeaponBase : MonoBehaviour
 {
-    [SerializeField] public Camera playerCamera;
+    public Camera playerCamera;
+    public GameObject player;
 
     [SerializeField] private Animator playerWeaponAnimController;
 
@@ -61,13 +62,12 @@ public class WeaponBase : MonoBehaviour
 
     public void AmmoUIUpdate()
     {
-        if(transform.parent.CompareTag("Player"))
+        if(transform.parent.parent.parent.CompareTag("Player"))
         {
-            PlayerUI playerUI = GetComponent<PlayerUI>();
+            PlayerUI playerUI = transform.parent.parent.parent.GetComponent<PlayerUI>();
 
             if(playerUI != null )
             {
-                print("updaeting player ammo");
                 playerUI.UpdateAmmo(weaponAmmoCount);
             }
         }

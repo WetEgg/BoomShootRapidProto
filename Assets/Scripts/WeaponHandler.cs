@@ -24,5 +24,6 @@ public class WeaponHandler : MonoBehaviour
         weapon.transform.rotation = weaponAnchor.rotation;
         weapon.transform.localScale = weaponAnchor.localScale;
         weapon.playerCamera = playerCamera;
+        weapon.AmmoUIUpdate();
     }
 }

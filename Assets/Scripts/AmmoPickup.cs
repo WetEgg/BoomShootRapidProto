@@ -26,20 +26,20 @@ public class AmmoPickup : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
-            WeaponBase weaponBase = other.GetComponent<WeaponBase>();
+            WeaponBase weaponBase = other.GetComponentInChildren<WeaponBase>();
 
             if(weaponBase != null && weaponBase.weaponAmmoCount < weaponBase.weaponAmmoMaxCount)
             {
                 weaponBase.AmmoAdd(pickupAmmoAmount);
 
-                PlayerUI playerUI = GetComponent<PlayerUI>();
+                PlayerUI playerUI = other.GetComponent<PlayerUI>();
 
                 if(playerUI != null )
                 {
                     playerUI.UpdateAmmo(weaponBase.weaponAmmoCount);
                 }
 
-                Destroy(this);
+                Destroy(gameObject);
             }
         }
     }
