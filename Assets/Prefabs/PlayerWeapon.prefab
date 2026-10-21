@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6492239033419941029}
   - component: {fileID: 678229905283135570}
   - component: {fileID: 8570689624417376346}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Stock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 3488527703824484752}
   - component: {fileID: 4046408180687796105}
   - component: {fileID: 5755317433244508948}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2412775645443096750}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 7205271751173458838}
   - component: {fileID: 606056639073912016}
   - component: {fileID: 5514884859509942771}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pumpguard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 5430468514158451079}
   - component: {fileID: 8918158241556470491}
   - component: {fileID: 739860758201740687}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PlayerWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -352,8 +352,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
   playerCamera: {fileID: 0}
+  player: {fileID: 0}
   playerWeaponAnimController: {fileID: 739860758201740687}
   playerAttackDamage: 35
+  weaponAmmoCount: 10
+  weaponAmmoMaxCount: 30
 --- !u!95 &739860758201740687
 Animator:
   serializedVersion: 7
@@ -387,7 +390,7 @@ GameObject:
   - component: {fileID: 3935017025629060268}
   - component: {fileID: 9004588851839926414}
   - component: {fileID: 6865484239007895634}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Receiver
   m_TagString: Untagged
   m_Icon: {fileID: 0}

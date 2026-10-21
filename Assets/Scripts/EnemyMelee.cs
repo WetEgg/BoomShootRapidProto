@@ -23,19 +23,21 @@ public class EnemyMelee : MonoBehaviour
         {
             attackCooldown -= Time.deltaTime;
         }
-
-        if (enemyBase.target != null)
+        else
         {
-            if (Vector3.Distance(transform.position, enemyBase.target.transform.position) > attackReach)
+            if (enemyBase.target != null)
             {
-                agent.isStopped = false;
-                agent.destination = enemyBase.target.transform.position;
-            }
-            else
-            {
-                agent.isStopped = true;
+                if (Vector3.Distance(transform.position, enemyBase.target.transform.position) > attackReach)
+                {
+                    agent.isStopped = false;
+                    agent.destination = enemyBase.target.transform.position;
+                }
+                else
+                {
+                    agent.isStopped = true;
 
-                Attack();
+                    Attack();
+                }
             }
         }
     }

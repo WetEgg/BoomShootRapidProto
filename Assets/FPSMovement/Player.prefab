@@ -559,6 +559,7 @@ GameObject:
   - component: {fileID: 3709008645226871426}
   - component: {fileID: 7559949949287747683}
   - component: {fileID: 473970885982816731}
+  - component: {fileID: 5984443868766767466}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -698,7 +699,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d480986feb93e9546973e5aae372b1d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 25
+  health: 25
 --- !u!114 &7559949949287747683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -727,6 +729,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
   healthText: {fileID: 468056396338855934}
   ammoText: {fileID: 6409489100908001791}
+--- !u!114 &5984443868766767466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5637130076528547798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e93075ec941660468b77c7b23a4c33a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  playerCamera: {fileID: 5856955660640432765}
+  playerInteractionRange: 10
 --- !u!1 &7829719470642124521
 GameObject:
   m_ObjectHideFlags: 0

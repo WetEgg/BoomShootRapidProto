@@ -453,11 +453,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32fd9acdef312ab41bedf58973ad94e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRanged
-  enemyBase: {fileID: 0}
   attackReach: 10
   attackDelay: 2
   attackDamage: 15
+  attackRangeLoseInterest: 25
   enemyHeadDir: {fileID: 6439091557778947288}
+  patrolPoints: []
 --- !u!114 &6254291630381217159
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3,11 +3,18 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100;
-    private float health = 0;
+    [SerializeField] private float health = 0;
 
     private void Awake()
     {
         health = maxHealth;
+
+        if(this.CompareTag("Player"))
+        {
+            health = 25;
+        }
+
+        HealthUpdated();
     }
 
     public void DoDamage(float damage, GameObject attacker = null)
@@ -18,7 +25,7 @@ public class Health : MonoBehaviour
 
         if(enemyBase != null && attacker != null)
         {
-            enemyBase.target = attacker;
+            enemyBase.target = attacker.gameObject;
         }
 
         HealthUpdated();
@@ -46,7 +53,7 @@ public class Health : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void HealthUpdated()
+    public void HealthUpdated()
     {
         if(this.CompareTag("Player"))
         {
@@ -57,5 +64,15 @@ public class Health : MonoBehaviour
                 playerUI.UpdateHealth(health);
             }
         }
+    }
+
+    public bool CanHeal()
+    {
+        if(health < maxHealth)
+        {
+            return true;
+        }
+
+        return false;
     }
 }

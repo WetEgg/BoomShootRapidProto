@@ -1,16 +1,22 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class EnemyRanged : MonoBehaviour
 {
-    public EnemyBase enemyBase;
-    public float attackReach = 10;
-    public float attackDelay = 2;
-    public float attackDamage = 15;
+    private EnemyBase enemyBase;
+    [SerializeField] private float attackReach = 10;
+    [SerializeField] private float attackDelay = 2;
+    [SerializeField] private float attackDamage = 15;
+    [SerializeField] private float attackRangeLoseInterestRange = 15;
+    [SerializeField] private float attackRangeLoseInterestCooldownMax = 3;
+    [SerializeField] private float attackRangeLoseInterestCooldownCurrent;
 
     [SerializeField] protected GameObject enemyHeadDir;
 
+    [SerializeField] private List<Vector3> patrolPoints;
+    private int patrolPointCurrent;
 
     private NavMeshAgent agent;
     private float attackCooldown;
@@ -19,6 +25,13 @@ public class EnemyRanged : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         enemyBase = GetComponent<EnemyBase>();
+
+        if(patrolPoints.Count != 0)
+        {
+            patrolPointCurrent = 0;
+        }
+
+        attackRangeLoseInterestCooldownCurrent = attackRangeLoseInterestCooldownMax;
     }
 
     private void Update()
@@ -26,6 +39,20 @@ public class EnemyRanged : MonoBehaviour
         if(attackCooldown > 0)
         {
             attackCooldown -= Time.deltaTime;
+        }
+
+        if (attackRangeLoseInterestCooldownCurrent > 0)
+        {
+            attackRangeLoseInterestCooldownCurrent -= Time.deltaTime;
+        }
+
+        if (enemyBase.target != null && Vector3.Distance(transform.position, enemyBase.target.transform.position) >= attackRangeLoseInterestRange && attackRangeLoseInterestCooldownCurrent <= 0)
+        {
+            enemyBase.target = null;
+        }
+        else
+        {
+            attackRangeLoseInterestCooldownCurrent = attackRangeLoseInterestCooldownMax;
         }
 
         if (enemyBase.target != null)
@@ -45,13 +72,26 @@ public class EnemyRanged : MonoBehaviour
                 Attack();
             }
         }
+        else
+        {
+            agent.destination = patrolPoints[patrolPointCurrent];
+
+            if(Vector3.Distance(transform.position, agent.destination) <= 1)
+            {
+                patrolPointCurrent += 1;
+
+                if(patrolPointCurrent > patrolPoints.Count - 1)
+                {
+                    patrolPointCurrent = 0;
+                }
+            }
+        }
     }
 
     private void Attack()
     {
         if(attackCooldown <= 0)
         {
-            print("ranged attack success");
             attackCooldown = attackDelay;
             enemyBase.target.GetComponent<Health>().DoDamage(attackDamage);
         }

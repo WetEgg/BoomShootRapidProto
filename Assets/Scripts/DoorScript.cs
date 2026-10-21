@@ -1,12 +1,10 @@
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEngine.GraphicsBuffer;
 
 public class DoorScript : MonoBehaviour
 {
     [SerializeField] private GameObject DoorMesh; //Door mesh to move
 
-    private bool DoorOpen = false;
+    public bool DoorOpen = false;
     private Vector3 DoorStartPosition;
     [SerializeField] private Vector3 DoorOpenPosition; //Global position to move the door mesh to when open
     [SerializeField] private int DoorSpeed = 15; //Speed that the door opens/closes
@@ -48,20 +46,21 @@ public class DoorScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            DoorOpen = true;
-
-            if(DoorType.ToString() == "Triggerable")
+            if (DoorType.ToString() == "Proximity")
             {
-                GetComponent<MeshRenderer>().enabled = false;
+                DoorOpen = true;
             }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (DoorType.ToString() == "Proximity" && other.CompareTag("Player"))
+        if(other.CompareTag("Player"))
         {
-            DoorOpen = false;
+            if (DoorType.ToString() == "Proximity")
+            {
+                DoorOpen = false;
+            }
         }
     }
 }
