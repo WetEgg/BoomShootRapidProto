@@ -8,12 +8,6 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         health = maxHealth;
-
-        if(this.CompareTag("Player"))
-        {
-            health = 25;
-        }
-
         HealthUpdated();
     }
 
