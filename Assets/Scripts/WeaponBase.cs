@@ -39,7 +39,7 @@ public class WeaponBase : MonoBehaviour
 
             if(hitHealth != null)
             {
-                hitHealth.DoDamage(playerAttackDamage, this.gameObject);
+                hitHealth.DoDamage(playerAttackDamage, player.gameObject);
             }
         }
     }

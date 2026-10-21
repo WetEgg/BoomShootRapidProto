@@ -10,7 +10,7 @@ public class EnemyRanged : MonoBehaviour
     [SerializeField] private float attackDelay = 2;
     [SerializeField] private float attackDamage = 15;
     [SerializeField] private float attackRangeLoseInterestRange = 15;
-    [SerializeField] private float attackRangeLoseInterestCooldownMax = 3;
+    [SerializeField] private float attackRangeLoseInterestCooldownMax = 1;
     [SerializeField] private float attackRangeLoseInterestCooldownCurrent;
 
     [SerializeField] protected GameObject enemyHeadDir;
@@ -44,15 +44,17 @@ public class EnemyRanged : MonoBehaviour
         if (attackRangeLoseInterestCooldownCurrent > 0)
         {
             attackRangeLoseInterestCooldownCurrent -= Time.deltaTime;
+            print(attackRangeLoseInterestCooldownCurrent);
         }
 
-        if (enemyBase.target != null && Vector3.Distance(transform.position, enemyBase.target.transform.position) >= attackRangeLoseInterestRange && attackRangeLoseInterestCooldownCurrent <= 0)
-        {
-            enemyBase.target = null;
-        }
-        else
+        if(enemyBase.target == null || Vector3.Distance(transform.position, enemyBase.target.transform.position) <= attackRangeLoseInterestRange)
         {
             attackRangeLoseInterestCooldownCurrent = attackRangeLoseInterestCooldownMax;
+        }
+
+        if (enemyBase.target != null && attackRangeLoseInterestCooldownCurrent <= 0)
+        {
+            enemyBase.target = null;
         }
 
         if (enemyBase.target != null)
@@ -65,7 +67,7 @@ public class EnemyRanged : MonoBehaviour
                 agent.isStopped = false;
                 agent.destination = enemyBase.target.transform.position;
             }
-            else if (hit.collider.CompareTag("Player"))
+            else if (Vector3.Distance(transform.position, enemyBase.target.transform.position) <= attackReach && hit.collider.CompareTag("Player"))
             {
                 agent.isStopped = true;
 

@@ -28,9 +28,9 @@ public class DoorScript : MonoBehaviour
     {
         if (DoorOpen)
         {
-            if (DoorMesh.transform.position != DoorOpenPosition)
+            if (DoorMesh.transform.position != DoorStartPosition + DoorOpenPosition)
             {
-                DoorMesh.transform.position = Vector3.MoveTowards(DoorMesh.transform.position, DoorOpenPosition, DoorSpeed * Time.deltaTime);
+                DoorMesh.transform.position = Vector3.MoveTowards(DoorMesh.transform.position, DoorStartPosition + DoorOpenPosition, DoorSpeed * Time.deltaTime);
             }
         }
         else
