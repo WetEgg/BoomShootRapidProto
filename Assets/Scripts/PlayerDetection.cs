@@ -37,11 +37,6 @@ public class PlayerDetection : MonoBehaviour
             {
                 detectedPlayer = other;
             }
-
-            if (enemyBase != null)
-            {
-                detectedPlayer = other;
-            }
         }
     }
     private void OnTriggerExit(Collider other)

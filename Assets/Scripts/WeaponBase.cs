@@ -3,7 +3,6 @@ using UnityEngine;
 public class WeaponBase : MonoBehaviour
 {
     public Camera playerCamera;
-    public GameObject player;
 
     [SerializeField] private Animator playerWeaponAnimController;
 
@@ -39,7 +38,7 @@ public class WeaponBase : MonoBehaviour
 
             if(hitHealth != null)
             {
-                hitHealth.DoDamage(playerAttackDamage, player.gameObject);
+                hitHealth.DoDamage(playerAttackDamage, transform.parent.gameObject);
             }
         }
     }

@@ -2,7 +2,7 @@
 - Project name: BoomShootRapidProto
 - Unity version: Unity 6000.6.4f1
 - Active game object:
-  - Name: DoorTrigger
-  - Tag: Interactable
-  - Layer: Default
+  - Name: EnemyMelee (5)
+  - Tag: Enemy
+  - Layer: Enemy
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

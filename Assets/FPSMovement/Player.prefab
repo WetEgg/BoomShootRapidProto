@@ -742,7 +742,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   playerCamera: {fileID: 5856955660640432765}
-  playerInteractionRange: 10
+  playerInteractionRange: 5
 --- !u!1 &7829719470642124521
 GameObject:
   m_ObjectHideFlags: 0

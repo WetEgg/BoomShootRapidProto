@@ -19,7 +19,7 @@ public class Health : MonoBehaviour
 
         if(enemyBase != null && attacker != null)
         {
-            enemyBase.target = attacker.gameObject;
+            enemyBase.target = attacker;
         }
 
         HealthUpdated();

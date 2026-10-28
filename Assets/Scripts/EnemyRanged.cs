@@ -41,10 +41,9 @@ public class EnemyRanged : MonoBehaviour
             attackCooldown -= Time.deltaTime;
         }
 
-        if (attackRangeLoseInterestCooldownCurrent > 0)
+        if (enemyBase.target != null && attackRangeLoseInterestCooldownCurrent > 0)
         {
             attackRangeLoseInterestCooldownCurrent -= Time.deltaTime;
-            print(attackRangeLoseInterestCooldownCurrent);
         }
 
         if(enemyBase.target == null || Vector3.Distance(transform.position, enemyBase.target.transform.position) <= attackRangeLoseInterestRange)
