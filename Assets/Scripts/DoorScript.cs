@@ -63,4 +63,10 @@ public class DoorScript : MonoBehaviour
             }
         }
     }
+
+    public void InteractFunction() //Called when interactable object is interacted with
+    {
+        DoorOpen = true;
+        gameObject.GetComponent<MeshRenderer>().enabled = false;
+    }
 }

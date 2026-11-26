@@ -13,14 +13,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if(hit.collider != null && hit.collider.CompareTag("Interactable"))
         {
-            DoorScript doorScript = hit.collider.GetComponent<DoorScript>();
-
-            if(doorScript != null)
-            {
-                doorScript.DoorOpen = true;
-                doorScript.gameObject.GetComponent<MeshRenderer>().enabled = false;
-            }
-            
+            hit.collider.gameObject.SendMessage("InteractFunction"); //Called when interactable object is interacted with
         }
     }
 }
