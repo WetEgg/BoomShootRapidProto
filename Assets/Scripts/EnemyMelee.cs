@@ -9,7 +9,7 @@ public class EnemyMelee : MonoBehaviour
     public float attackDamage = 10;
     
     private NavMeshAgent agent;
-    private float attackCooldown;
+    private float attackCooldown = 0;
 
     private void Awake()
     {

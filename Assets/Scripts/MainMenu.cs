@@ -8,6 +8,4 @@ public class MainMenuScript : MonoBehaviour
     {
         SceneManager.LoadScene("Lvl1"); 
     }
-
-    
 }

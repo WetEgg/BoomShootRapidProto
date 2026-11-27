@@ -26,9 +26,11 @@ public class EnemyRanged : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         enemyBase = GetComponent<EnemyBase>();
 
-        if(patrolPoints.Count != 0)
+        patrolPointCurrent = 0;
+
+        if(patrolPoints.Count == 0)
         {
-            patrolPointCurrent = 0;
+            patrolPoints.Add(transform.position);
         }
 
         attackRangeLoseInterestCooldownCurrent = attackRangeLoseInterestCooldownMax;
