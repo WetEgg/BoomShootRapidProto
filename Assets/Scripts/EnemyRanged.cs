@@ -93,7 +93,7 @@ public class EnemyRanged : MonoBehaviour
 
     private void Attack()
     {
-        if(attackCooldown <= 0)
+        if(attackCooldown <= 0 && enemyBase.target != null)
         {
             attackCooldown = attackDelay;
             enemyBase.target.GetComponent<Health>().DoDamage(attackDamage);

@@ -6,7 +6,7 @@ public class WeaponBase : MonoBehaviour
 
     [SerializeField] private Animator playerWeaponAnimController;
 
-    [SerializeField] private float playerAttackDamage = 35;
+    [SerializeField] private float playerAttackDamage = 55;
     [SerializeField] public int weaponAmmoCount = 10;
     [SerializeField] public int weaponAmmoMaxCount = 30;
 
