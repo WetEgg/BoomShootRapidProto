@@ -29262,6 +29262,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1441048952148306223, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835326034133448326, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4856293515268366731, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5430468514158451079, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -29314,9 +29326,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7835208095427594328, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7891019160395984948, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
       propertyPath: m_Name
       value: WeaponCollectible
+      objectReference: {fileID: 0}
+    - target: {fileID: 7891019160395984948, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951936646783444620, guid: 8cfc7b09943c7b941aaacf0acbbf7a2c, type: 3}
+      propertyPath: m_Layer
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

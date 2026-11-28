@@ -10,11 +10,14 @@ public class WeaponBase : MonoBehaviour
     [SerializeField] public int weaponAmmoCount = 10;
     [SerializeField] public int weaponAmmoMaxCount = 30;
 
+    private LayerMask layerMask;
+
     private bool weaponCanFire = true;
 
     private void Awake()
     {
         playerCamera = GetComponent<Camera>();
+        layerMask = LayerMask.GetMask("Default","Enemy");
     }
      
     public void Fire()
@@ -32,7 +35,7 @@ public class WeaponBase : MonoBehaviour
         playerWeaponAnimController.SetTrigger("Fire");
 
         RaycastHit hit;
-        if(Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit) && hit.transform.CompareTag("Enemy"))
+        if(Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit, Mathf.Infinity, layerMask) && hit.transform.CompareTag("Enemy"))
         {
             Health hitHealth = hit.transform.parent.GetComponent<Health>();
 

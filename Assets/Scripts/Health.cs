@@ -9,6 +9,8 @@ public class Health : MonoBehaviour
 
     private bool isDead = false;
 
+    public DoorScript doorTriggerCurrent;
+
     private void Awake()
     {
         health = maxHealth;
@@ -62,6 +64,11 @@ public class Health : MonoBehaviour
         }
         else
         {
+            if(doorTriggerCurrent != null)
+            {
+                doorTriggerCurrent.DoorOpen--;
+            }
+
             Destroy(gameObject);
         }
     }

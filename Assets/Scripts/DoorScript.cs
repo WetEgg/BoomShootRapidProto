@@ -1,10 +1,11 @@
+using System;
 using UnityEngine;
 
 public class DoorScript : MonoBehaviour
 {
     [SerializeField] private GameObject DoorMesh; //Door mesh to move
 
-    public bool DoorOpen = false;
+    public int DoorOpen = 0;
     private Vector3 DoorStartPosition;
     [SerializeField] private Vector3 DoorOpenPosition; //Global position to move the door mesh to when open
     [SerializeField] private int DoorSpeed = 15; //Speed that the door opens/closes
@@ -26,7 +27,7 @@ public class DoorScript : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (DoorOpen)
+        if (DoorOpen > 0)
         {
             if (DoorMesh.transform.position != DoorStartPosition + DoorOpenPosition)
             {
@@ -44,29 +45,55 @@ public class DoorScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (DoorType.ToString() == "Proximity")
         {
-            if (DoorType.ToString() == "Proximity")
+            Health health;
+
+            if(other.CompareTag("Player"))
             {
-                DoorOpen = true;
+                health = other.GetComponent<Health>();
+            }
+            else
+            {
+                health = other.transform.parent.GetComponent<Health>();
+            }
+
+            if(health != null)
+            {
+                DoorOpen++;
+                health.doorTriggerCurrent = this;
+                Debug.Log(DoorOpen.ToString());
             }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if(other.CompareTag("Player"))
+        if (DoorType.ToString() == "Proximity")
         {
-            if (DoorType.ToString() == "Proximity")
+            Health health;
+
+            if(other.CompareTag("Player"))
             {
-                DoorOpen = false;
+                health = other.GetComponent<Health>();
+            }
+            else
+            {
+                health = other.transform.parent.GetComponent<Health>();
+            }
+
+            if(health != null)
+            {
+                DoorOpen--;
+                health.doorTriggerCurrent = null;
+                Debug.Log(DoorOpen.ToString());
             }
         }
     }
 
     public void InteractFunction() //Called when interactable object is interacted with
     {
-        DoorOpen = true;
+        DoorOpen++;
         gameObject.GetComponent<MeshRenderer>().enabled = false;
     }
 }

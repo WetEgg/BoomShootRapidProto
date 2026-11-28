@@ -358,6 +358,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  health: 0
+  deathHUDPrefab: {fileID: 0}
 --- !u!114 &3503557375803972445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383,7 +385,7 @@ GameObject:
   - component: {fileID: 2628757607799125320}
   - component: {fileID: 3383873751701951125}
   - component: {fileID: 6609283722870556685}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyHeadDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
