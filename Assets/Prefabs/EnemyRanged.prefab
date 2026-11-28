@@ -282,7 +282,7 @@ GameObject:
   - component: {fileID: 2336048167110746119}
   - component: {fileID: 6380079862033505775}
   - component: {fileID: 3299845891006014332}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyHeadDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -456,7 +456,9 @@ MonoBehaviour:
   attackReach: 10
   attackDelay: 2
   attackDamage: 15
-  attackRangeLoseInterest: 25
+  attackRangeLoseInterestRange: 15
+  attackRangeLoseInterestCooldownMax: 1
+  attackRangeLoseInterestCooldownCurrent: 0
   enemyHeadDir: {fileID: 6439091557778947288}
   patrolPoints: []
 --- !u!114 &6254291630381217159
@@ -472,6 +474,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  health: 0
+  deathHUDPrefab: {fileID: 0}
 --- !u!114 &3907356086345503227
 MonoBehaviour:
   m_ObjectHideFlags: 0

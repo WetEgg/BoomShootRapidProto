@@ -352,9 +352,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapon
   playerCamera: {fileID: 0}
-  player: {fileID: 0}
   playerWeaponAnimController: {fileID: 739860758201740687}
-  playerAttackDamage: 35
+  playerAttackDamage: 55
   weaponAmmoCount: 10
   weaponAmmoMaxCount: 30
 --- !u!95 &739860758201740687

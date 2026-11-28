@@ -5,6 +5,10 @@ public class Health : MonoBehaviour
     [SerializeField] private float maxHealth = 100;
     [SerializeField] private float health = 0;
 
+    [SerializeField] private GameObject deathHUDPrefab;
+
+    private bool isDead = false;
+
     private void Awake()
     {
         health = maxHealth;
@@ -44,7 +48,22 @@ public class Health : MonoBehaviour
 
     public void Kill()
     {
-        Destroy(gameObject);
+        if(isDead)
+        {
+            return;
+        }
+
+        isDead = true;
+
+        if(transform.CompareTag("Player"))
+        {
+            Cursor.lockState = CursorLockMode.None;
+            GameObject deathHUD = Instantiate(deathHUDPrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     public void HealthUpdated()

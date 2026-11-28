@@ -289,7 +289,7 @@ GameObject:
   - component: {fileID: 6725463204460361865}
   - component: {fileID: 762428300304094675}
   m_Layer: 5
-  m_Name: LevelEndUI
+  m_Name: LevelEndHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

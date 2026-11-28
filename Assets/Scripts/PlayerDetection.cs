@@ -41,6 +41,10 @@ public class PlayerDetection : MonoBehaviour
     }
     private void OnTriggerExit(Collider other)
     {
-        detectedPlayer = null;
+        if(Vector3.Dot(transform.forward, vectorToPlayer) > (1/360) * enemyViewAngle)
+        {
+            detectedPlayer = null;
+        }
+        
     }
 }
