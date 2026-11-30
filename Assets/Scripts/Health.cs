@@ -21,6 +21,13 @@ public class Health : MonoBehaviour
     {
         health -= damage;
 
+        HitDetection hitDetection = GetComponent<HitDetection>();
+
+        if (hitDetection != null)
+        {
+            hitDetection.TookDamage();
+        }
+
         EnemyBase enemyBase = GetComponent<EnemyBase>();
 
         if(enemyBase != null && attacker != null)
