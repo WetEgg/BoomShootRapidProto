@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Health : MonoBehaviour
 {
@@ -67,6 +68,7 @@ public class Health : MonoBehaviour
         if(transform.CompareTag("Player"))
         {
             Cursor.lockState = CursorLockMode.None;
+            GetComponent<PlayerInput>().enabled = false;
             GameObject deathHUD = Instantiate(deathHUDPrefab, transform.position, Quaternion.identity);
         }
         else
