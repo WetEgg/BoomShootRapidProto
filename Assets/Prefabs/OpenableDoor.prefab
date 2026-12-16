@@ -142,7 +142,7 @@ GameObject:
   - component: {fileID: 5978967738768328739}
   - component: {fileID: 7461772832283161723}
   - component: {fileID: 5222253119928417591}
-  m_Layer: 2
+  m_Layer: 8
   m_Name: DoorTrigger
   m_TagString: Interactable
   m_Icon: {fileID: 0}

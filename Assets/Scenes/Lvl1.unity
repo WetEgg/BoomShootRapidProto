@@ -13083,6 +13083,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -10
       objectReference: {fileID: 0}
+    - target: {fileID: 4962469154403684925, guid: d496047557df0da4dafd2db0476036eb, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5222253119928417591, guid: d496047557df0da4dafd2db0476036eb, type: 3}
       propertyPath: DoorType
       value: 1
